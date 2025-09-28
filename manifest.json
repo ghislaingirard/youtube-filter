@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Members & Auto-Dub Filter",
+  "version": "1.0",
+  "description": "Blocks YouTube videos that are members-only or auto-dubbed",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Filter Settings"
+  }
+}
